@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Every Day — тест / test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F8FB; --grid:#DCE5F0; --ink:#1C3D8F; --ink-soft:#4B66AE;
+  --margin:#D63A4A; --graphite:#252A33; --muted:#5D6573; --mark:#FFE14D; --ok:#1E8A5A;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Golos Text",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--body); color:var(--graphite); font-size:17px; line-height:1.5;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px; min-height:100vh;
+}
+body.locked{user-select:none;-webkit-user-select:none}
+.sheet{position:relative;max-width:860px;margin:0 auto;padding:28px 24px 64px 72px;min-height:100vh}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:2px;background:var(--margin);opacity:.75}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:40px}
+.brand{font-family:var(--display);font-weight:500;font-size:14px;color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.lang button{border:0;background:transparent;padding:6px 12px;font-weight:600;color:var(--ink);font-size:14px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* start */
+h1{font-family:var(--display);font-weight:700;color:var(--ink);font-size:clamp(40px,8vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 36px}
+.demo{font-size:clamp(20px,3.4vw,28px);margin:0 0 40px;color:var(--graphite)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 40px;padding:0}
+.facts li{list-style:none}
+.facts b{display:block;font-family:var(--display);font-weight:700;font-size:40px;color:var(--ink);line-height:1.1}
+.facts span{color:var(--muted);font-size:15px}
+h2{font-family:var(--display);font-weight:500;font-size:22px;color:var(--ink);margin:0 0 14px}
+.rules{margin:0 0 36px;padding-left:1.4em;max-width:64ch}
+.rules li{margin-bottom:8px}
+.rules li::marker{color:var(--margin);font-weight:600}
+.field{display:block;margin-bottom:18px;max-width:420px}
+.field span{display:block;font-weight:500;margin-bottom:6px}
+.field input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink-soft);border-radius:8px;background:#fff;color:var(--graphite)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:26px;max-width:60ch}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.danger{background:var(--margin);border-color:var(--margin)}
+.btn.danger-text{color:var(--margin);border-color:var(--margin)}
+.hint{color:var(--muted);font-size:14px;margin-top:10px}
+
+/* blank slot — the one memorable element */
+.slot{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--ink);text-align:center;padding:0 .25em;margin:0 .1em;line-height:1.25;color:var(--ink);font-weight:600;transition:background-color .18s ease}
+.slot.filled{background:linear-gradient(transparent 38%,var(--mark) 38%,var(--mark) 88%,transparent 88%);border-bottom-color:transparent}
+
+/* test */
+.status{position:sticky;top:0;z-index:5;margin:-28px -24px 28px -72px;padding:14px 24px 12px 72px;background:rgba(246,248,251,.94);backdrop-filter:blur(4px);border-bottom:1px solid var(--grid)}
+.status-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qcount{font-weight:600;color:var(--muted)}
+.timer{font-family:var(--display);font-weight:700;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--margin)}
+.progress{height:6px;background:var(--grid);border-radius:3px;margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s ease}
+.topic{color:var(--ink-soft);font-size:15px;margin:0 0 14px}
+.question{font-size:clamp(22px,3.8vw,32px);line-height:1.45;margin:0 0 30px;min-height:2.9em}
+.options{display:grid;gap:12px;margin:0 0 36px;padding:0}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:2px solid var(--grid);border-radius:10px;padding:14px 16px;font-size:19px;color:var(--graphite)}
+.opt:hover{border-color:var(--ink-soft)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink-soft);display:grid;place-items:center;font-weight:600;color:var(--ink);font-size:15px}
+.opt[aria-checked="true"]{border-color:var(--ink);background:#EEF2FB}
+.opt:disabled{cursor:default}
+.opt.is-right,.opt.is-right[aria-checked="true"]{border-color:var(--ok);background:#E7F5EE}
+.opt.is-right .k,.opt.is-right[aria-checked="true"] .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.is-wrong,.opt.is-wrong[aria-checked="true"]{border-color:var(--margin);background:#FCEBED}
+.opt.is-wrong .k,.opt.is-wrong[aria-checked="true"] .k{background:var(--margin);border-color:var(--margin);color:#fff}
+.opt.is-dim{opacity:.55}
+.feedback{min-height:1.6em;font-size:18px;font-weight:600;margin:-18px 0 26px}
+.feedback.ok{color:var(--ok)} .feedback.no{color:var(--margin)}
+.slot.wrong,.slot.right{border-bottom-color:transparent}
+.slot.wrong{background:linear-gradient(transparent 38%,#FFD3D8 38%,#FFD3D8 88%,transparent 88%);color:var(--margin)}
+.slot.right{background:linear-gradient(transparent 38%,#C9EEDB 38%,#C9EEDB 88%,transparent 88%);color:var(--ok)}
+.live{font-weight:600;color:var(--ok);margin-left:14px}
+.opt[aria-checked="true"] .k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:0 0 28px}
+.map button{height:38px;border:2px solid var(--grid);background:#fff;border-radius:6px;font-size:14px;font-weight:500;color:var(--muted);padding:0}
+.map button.done{background:var(--ink-soft);border-color:var(--ink-soft);color:#fff}
+.map button.cur{border-color:var(--margin);color:var(--graphite)}
+.map button.cur.done{color:#fff}
+.finish-row{display:flex;justify-content:flex-end}
+
+/* result */
+.score{font-family:var(--display);font-weight:700;color:var(--ink);font-size:clamp(64px,14vw,128px);line-height:1;margin:0 0 6px}
+.score small{font-size:.38em;color:var(--muted)}
+.verdict{font-size:20px;margin:0 0 28px}
+.tally{display:flex;flex-wrap:wrap;gap:10px 36px;margin:0 0 40px;padding:0}
+.tally li{list-style:none}
+.tally b{display:block;font-family:var(--display);font-size:26px;font-weight:700}
+.tally span{color:var(--muted);font-size:15px}
+.review{margin:0 0 40px;padding:0}
+.review li{list-style:none;padding:16px 0;border-bottom:1px solid var(--grid)}
+.review .q{font-size:19px;margin:4px 0 8px}
+.review .meta{color:var(--muted);font-size:14px}
+.bad{color:var(--margin);text-decoration:line-through;text-decoration-thickness:2px}
+.good{color:var(--ok);font-weight:600}
+.allright{font-size:19px;color:var(--ok);margin-bottom:40px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(28,61,143,.35);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.open{display:flex}
+.card{background:#fff;border-radius:14px;padding:28px;max-width:460px;width:100%;border-top:6px solid var(--margin)}
+.card h3{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 10px;color:var(--graphite)}
+.card p{margin:0 0 22px;color:var(--muted)}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.strikes{display:flex;gap:6px;margin-bottom:16px}
+.strikes i{width:28px;height:8px;border-radius:4px;background:var(--grid)}
+.strikes i.on{background:var(--margin)}
+.footer{color:var(--muted);font-size:14px;margin-top:56px}
+[hidden]{display:none!important}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .sheet{padding:20px 16px 48px 40px}
+  .sheet::before{left:26px}
+  .status{margin:-20px -16px 22px -40px;padding:12px 16px 10px 40px}
+  .facts b{font-size:32px}
+  .opt{font-size:17px;padding:12px}
+  .nav .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="bar">
+    <div class="brand">Teacher Bobur · Grammar Every Day</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    </div>
+  </div>
+
+  <!-- START -->
+  <main id="start">
+    <h1>Grammar Every&nbsp;Day</h1>
+    <p class="lead" data-t="lead"></p>
+    <p class="demo">I <span class="slot filled">will pass</span> this test.</p>
+    <ul class="facts">
+      <li><b id="fCount"></b><span data-t="fQuestions"></span></li>
+      <li><b id="fMin"></b><span data-t="fMinutes"></span></li>
+      <li><b id="fTopics"></b><span data-t="fTopics"></span></li>
+    </ul>
+    <h2 data-t="rulesTitle"></h2>
+    <ol class="rules" id="rules"></ol>
+    <label class="field"><span data-t="nameLabel"></span><input id="name" autocomplete="name" maxlength="60"></label>
+    <label class="check"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
+    <button class="btn" id="startBtn" disabled data-t="start"></button>
+    <p class="hint" data-t="startHint"></p>
+  </main>
+
+  <!-- TEST -->
+  <main id="test" hidden>
+    <div class="status">
+      <div class="status-row">
+        <span><span class="qcount" id="qcount"></span><span class="live" id="live"></span></span>
+        <span class="timer" id="timer" aria-live="off">60:00</span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+    </div>
+    <p class="topic" id="topic"></p>
+    <p class="question" id="question"></p>
+    <div class="options" id="options" role="radiogroup"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="nav">
+      <button class="btn ghost danger-text" id="finishBtn" data-t="finish"></button>
+      <button class="btn" id="next" data-t="next"></button>
+    </div>
+  </main>
+
+  <!-- RESULT -->
+  <main id="result" hidden>
+    <p class="topic" id="rWho"></p>
+    <p class="score" id="rScore"></p>
+    <p class="verdict" id="rVerdict"></p>
+    <ul class="tally" id="rTally"></ul>
+    <h2 data-t="review"></h2>
+    <ul class="review" id="rList"></ul>
+    <button class="btn" id="againBtn" data-t="again"></button>
+  </main>
+
+  <!-- CANCELLED -->
+  <main id="cancelled" hidden>
+    <h1 data-t="cancelTitle"></h1>
+    <p class="lead" data-t="cancelText"></p>
+    <button class="btn" id="restartBtn" data-t="restart"></button>
+  </main>
+
+  <p class="footer" data-t="footer"></p>
+</div>
+
+<div class="modal" id="warnModal" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle">
+  <div class="card">
+    <div class="strikes" id="strikes"></div>
+    <h3 id="warnTitle" data-t="warnTitle"></h3>
+    <p id="warnText"></p>
+    <div class="row"><button class="btn" id="warnOk" data-t="backToTest"></button></div>
+  </div>
+</div>
+<div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finTitle">
+  <div class="card">
+    <h3 id="finTitle" data-t="finishTitle"></h3>
+    <p id="finText"></p>
+    <div class="row">
+      <button class="btn ghost" id="finNo" data-t="continue"></button>
+      <button class="btn danger" id="finYes" data-t="finish"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Настройки / Sozlamalar ===== */
+const CONFIG = {
+  minutes: 60,        // время на тест
+  perTest: 130,       // сколько вопросов в одном тесте (поставьте 320, чтобы были все сразу)
+  maxStrikes: 3       // сколько раз можно покинуть страницу
+};
+
+const BANK = [{"t": "Present Simple & Present Continuous", "q": [["I usually ___ in an office.", ["work", "am working", "works", "working"], 0], ["Look! It ___ .", ["snows", "is snowing", "snow", "is snow"], 1], ["She ___ in Namangan.", ["live", "is living", "lives", "living"], 2], ["I ___ the answer.", ["know", "am knowing", "knows", "am know"], 0], ["This week I ___ a great book.", ["read", "am reading", "reads", "is reading"], 1], ["___ she work in a bank?", ["Do", "Is", "Does", "Are"], 2], ["The weather ___ warmer.", ["gets", "is getting", "get", "getting"], 1], ["He ___ a car.", ["is having", "have", "has", "haves"], 2]]}, {"t": "Past Simple", "q": [["I ___ to the park yesterday.", ["goed", "went", "gone", "wented"], 1], ["I didn't ___ him.", ["see", "saw", "seen", "seeing"], 0], ["Where ___ you go?", ["did", "do", "were", "have"], 0], ["We moved here two years ___ .", ["before", "ago", "since", "after"], 1], ["She ___ TV last night.", ["watch", "watches", "watched", "watching"], 2], ["They ___ the film. It was boring.", ["didn't like", "don't liked", "didn't liked", "not liked"], 0], ["___ you see Aziz yesterday?", ["Were", "Did", "Do", "Was"], 1], ["He ___ a new phone last week.", ["buyed", "bought", "buy", "boughted"], 1]]}, {"t": "Past Continuous", "q": [["At 8 o'clock I was ___ TV.", ["watch", "watched", "watching", "watches"], 2], ["They ___ football.", ["was playing", "were playing", "were play", "was play"], 1], ["What ___ doing at 9 pm?", ["you were", "were you", "did you", "you was"], 1], ["I ___ him well.", ["was knowing", "knew", "were knowing", "know"], 1], ["She ___ when I called.", ["was sleeping", "were sleeping", "sleeping", "is sleeping"], 0], ["We ___ not working yesterday at 5.", ["was", "were", "did", "are"], 1], ["It ___ raining all morning.", ["was", "were", "is", "be"], 0], ["___ he studying at 10?", ["Did", "Were", "Was", "Is"], 2]]}, {"t": "Past Continuous & Past Simple", "q": [["I was cooking when the phone ___ .", ["rang", "was ringing", "rings", "ringed"], 0], ["___ I was walking home, it started to rain.", ["When", "While", "During", "Then"], 1], ["When I ___ , they left.", ["was arriving", "arrived", "arrive", "arriving"], 1], ["She ___ a shower when the lights went out.", ["had", "was having", "has", "having"], 1], ["___ the phone rang, I answered it.", ["While", "When", "During", "For"], 1], ["While we ___ dinner, someone knocked.", ["had", "were having", "was having", "have"], 1], ["He broke his leg while he ___ .", ["skied", "was skiing", "skis", "skiing"], 1], ["What were you doing when I ___ ?", ["called", "was calling", "call", "have called"], 0]]}, {"t": "Used to", "q": [["I ___ play football when I was a child.", ["use to", "used to", "was used to", "uses to"], 1], ["Did you ___ live here?", ["used to", "use to", "using to", "using"], 1], ["Now I ___ get up at 7.", ["use to", "usually", "used to", "usual"], 1], ["I ___ to Paris in 2019.", ["used to go", "went", "use to go", "go"], 1], ["She didn't ___ like coffee.", ["use to", "used to", "uses to", "using to"], 0], ["There ___ be a cinema here.", ["used to", "use to", "is used to", "uses to"], 0], ["We ___ to play outside every day.", ["use", "used", "were used", "uses"], 1], ["___ he use to have long hair?", ["Was", "Does", "Did", "Is"], 2]]}, {"t": "Telling a story", "q": [["Suddenly the lights ___ out.", ["were going", "went", "go", "is going"], 1], ["___ , we went home.", ["At the end", "In the end", "At end", "In end"], 1], ["Luckily, I ___ a torch.", ["was have", "had", "have", "has"], 1], ["We had dinner. ___ we watched a film.", ["Then", "Suddenly", "Luckily", "During"], 0], ["It was a dark night and it ___ .", ["rained", "was raining", "rains", "rain"], 1], ["We were walking home ___ suddenly it started to rain.", ["when", "during", "then", "for"], 0], ["We were walking when we ___ a strange noise.", ["were hearing", "heard", "hear", "hearing"], 1], ["Unfortunately, the shop ___ closed.", ["is", "was", "were", "be"], 1]]}, {"t": "Present Perfect: just, already, yet", "q": [["I ___ my keys yesterday.", ["have lost", "lost", "has lost", "have losing"], 1], ["I haven't finished ___ .", ["already", "yet", "just", "ever"], 1], ["She has just ___ .", ["arrive", "arrived", "arriving", "arrives"], 1], ["He ___ gone.", ["have", "has", "is", "having"], 1], ["Have you done your homework ___ ?", ["yet", "already", "just", "never"], 0], ["I've ___ seen this film — no need to watch it again.", ["yet", "already", "ever", "still"], 1], ["They ___ just left.", ["has", "have", "are", "is"], 1], ["Look! I've ___ my hand.", ["cut", "cutted", "cuts", "cutting"], 0]]}, {"t": "Present Perfect: for, since", "q": [["I ___ here for ten years.", ["live", "have lived", "am living", "living"], 1], ["I've known him ___ five years.", ["since", "for", "ago", "during"], 1], ["How long ___ here?", ["do you live", "have you lived", "are you living", "you have lived"], 1], ["She has worked here ___ 2018.", ["for", "since", "from", "ago"], 1], ["We've been friends ___ we were children.", ["since", "for", "ago", "during"], 0], ["I haven't seen him ___ a long time.", ["since", "for", "during", "ago"], 1], ["He ___ ill since Monday.", ["is", "has been", "was", "be"], 1], ["They ___ married for three years.", ["have been", "are", "were", "has been"], 0]]}, {"t": "Present Perfect Continuous", "q": [["I ___ English for two years.", ["am learning", "have been learning", "learn", "has been learning"], 1], ["I've ___ him for years.", ["been knowing", "known", "know", "been know"], 1], ["How long ___ waiting?", ["are you", "have you been", "do you", "you have been"], 1], ["She ___ been working all day.", ["have", "has", "is", "having"], 1], ["It ___ raining since morning.", ["has been", "is", "have been", "is been"], 0], ["You're tired. What ___ doing?", ["have you been", "are you", "did you been", "you have been"], 0], ["We've ___ for this bus for 20 minutes.", ["waited", "been waiting", "waiting", "be waiting"], 1], ["He's been ___ since 9 o'clock.", ["study", "studied", "studying", "studies"], 2]]}, {"t": "Present Perfect or Past Simple?", "q": [["I ___ him yesterday.", ["have seen", "saw", "see", "seen"], 1], ["When ___ ?", ["have you arrived", "did you arrive", "you arrived", "you did arrive"], 1], ["I've ___ to Paris. It was great! (вернулся)", ["gone", "been", "went", "go"], 1], ["___ ever eaten sushi?", ["Did you", "Have you", "Were you", "Do you"], 1], ["Aziz isn't here. He's ___ to the shop.", ["been", "gone", "went", "go"], 1], ["I ___ in London in 2020.", ["have been", "was", "have gone", "am"], 1], ["She ___ three books this year.", ["has written", "have written", "writes", "writing"], 0], ["We ___ the match last Sunday.", ["have won", "won", "has won", "win"], 1]]}, {"t": "Future forms", "q": [["I ___ Aziz tomorrow at 6 (договорились).", ["meet", "am meeting", "will meeting", "meets"], 1], ["— No bread! — OK, I ___ some.", ["'m going to buy", "'ll buy", "buy", "buying"], 1], ["The train ___ at 7 every day.", ["leaves", "is leaving", "will leaving", "leave"], 0], ["I ___ call you.", ["will to", "'ll", "am", "calling"], 1], ["Look at the clouds! It ___ rain.", ["is going to", "will to", "is", "going"], 0], ["I've decided. I ___ study medicine.", ["'m going to", "'ll to", "going to", "will going to"], 0], ["Wait, I ___ help you with that bag.", ["'ll", "'m going", "going to", "will to"], 0], ["What ___ you doing this weekend?", ["will", "are", "do", "is"], 1]]}, {"t": "Might / may", "q": [["I ___ go.", ["might to", "might", "mights", "may to"], 1], ["She ___ come.", ["mights", "might", "might to", "is might"], 1], ["I ___ go.", ["won't probably", "probably won't", "not probably will", "probably will not to"], 1], ["Выберите правильное предложение:", ["Maybe I might go.", "I might go.", "I might going.", "I might to go."], 1], ["It ___ rain later — take an umbrella.", ["may", "mays", "may to", "will may"], 0], ["He ___ not be at home now.", ["might", "won't probably", "doesn't might", "don't might"], 0], ["I'll ___ be late. I'm stuck in traffic.", ["definitely", "definitely to", "to definitely", "definite"], 0], ["We ___ go to the cinema, but we're not sure.", ["will definitely", "might", "must", "might to"], 1]]}, {"t": "Zero & First Conditional", "q": [["If it ___ , we'll stay at home.", ["will rain", "rains", "rained", "rain"], 1], ["If you heat ice, it ___ .", ["will melts", "melts", "melt", "melting"], 1], ["If I see him, I ___ him.", ["tell", "'ll tell", "told", "will to tell"], 1], ["If you ___ water to 100°C, it boils.", ["heat", "will heat", "heated", "heats"], 0], ["If she ___ hard, she'll pass.", ["studies", "will study", "study", "studying"], 0], ["You ___ miss the bus if you don't hurry.", ["'ll", "would", "are", "will to"], 0], ["If I have time ___ I'll call you.", ["then", "—", ",", "."], 2], ["What will you do if he ___ ?", ["won't come", "doesn't come", "didn't come", "not come"], 1]]}, {"t": "Time clauses", "q": [["I'll call you when I ___ .", ["will arrive", "arrive", "arrived", "arriving"], 1], ["As soon as she ___ , she'll tell us.", ["will know", "knows", "know", "knowing"], 1], ["Wash your hands before ___ .", ["to eat", "eating", "eat", "to eating"], 1], ["I'll wait until you ___ .", ["will come", "come", "came", "will coming"], 1], ["After I ___ work, I'll go to the gym.", ["finish", "will finish", "finishing", "finished"], 0], ["Don't go out ___ it stops raining.", ["until", "by", "when will", "since"], 0], ["We'll have dinner when Dad ___ home.", ["gets", "will get", "get", "getting"], 0], ["___ you leave, close the window.", ["Before", "Until", "During", "Since"], 0]]}, {"t": "Second Conditional", "q": [["If I ___ money, I would buy it.", ["would have", "had", "have", "will have"], 1], ["If I ___ you, I'd go.", ["am", "were", "will be", "be"], 1], ["If I had time, I ___ help.", ["will", "would", "can", "did"], 1], ["If I ___ the lottery, I'd buy a car.", ["will win", "won", "win", "would win"], 1], ["What ___ you do if you saw a lion?", ["will", "would", "did", "do"], 1], ["If he ___ English, he'd get the job.", ["spoke", "speaks", "would speak", "will speak"], 0], ["I ___ travel more if I didn't have to work.", ["will", "would", "am", "did"], 1], ["If we lived by the sea, we ___ swim every day.", ["would", "will", "did", "do"], 0]]}, {"t": "Can, could, be able to", "q": [["I ___ come tomorrow.", ["will can", "'ll be able to", "can to", "can will"], 1], ["I want to ___ swim.", ["can", "be able to", "could", "able"], 1], ["I ___ sleep last night.", ["can't", "couldn't", "not could", "didn't could"], 1], ["We could ___ out tonight.", ["to go", "go", "going", "went"], 1], ["When I was five, I ___ read.", ["could", "can", "was able", "am able"], 0], ["___ you speak French?", ["Can", "Are", "Do can", "Does"], 0], ["I've never ___ to dance well.", ["could", "been able", "can", "be able"], 1], ["— What shall we do? — We ___ go to the park.", ["could", "can to", "are able", "could to"], 0]]}, {"t": "Have to, had to, don't need to", "q": [["I ___ go now.", ["will must", "'ll have to", "must to", "has to"], 1], ["Did you ___ wait?", ["must", "have to", "had to", "has to"], 1], ["He ___ work on Saturdays.", ["have to", "has to", "haves to", "must to"], 1], ["It's free. You ___ pay.", ["mustn't", "don't have to", "haven't to", "doesn't have to"], 1], ["You ___ smoke here. It's forbidden.", ["mustn't", "don't have to", "don't need", "don't must"], 0], ["Yesterday I ___ get up early.", ["must", "had to", "have to", "musted"], 1], ["You ___ bring food — we have lots.", ["don't need to", "mustn't", "haven't", "needn't to"], 0], ["___ she have to wear a uniform?", ["Does", "Has", "Is", "Do"], 0]]}, {"t": "Should, ought to, had better", "q": [["You should ___ .", ["to go", "go", "going", "goes"], 1], ["___ you should go. (не советую)", ["I think", "I don't think", "I not think", "Not I think"], 1], ["You'd better ___ .", ["to hurry", "hurry", "hurrying", "hurried"], 1], ["You'd better ___ go.", ["don't", "not", "no", "no to"], 1], ["You ___ to see a doctor.", ["should", "ought", "had", "must"], 1], ["___ I call him?", ["Should", "Ought", "Better", "Better I"], 0], ["It's cold. You ___ wear a coat.", ["should", "should to", "ought", "had better to"], 0], ["We'd better leave now, or we ___ miss the train.", ["'ll", "would", "should", "'d"], 0]]}, {"t": "Requests & offers", "q": [["Would you mind ___ me?", ["to help", "helping", "help", "helped"], 1], ["Could you ___ ?", ["to repeat", "repeat", "repeating", "repeated"], 1], ["— Would you mind opening the window? — ___", ["Yes, of course!", "No, not at all.", "Yes, I mind.", "No, I mind."], 1], ["___ help you?", ["Do I", "Shall I", "Will I to", "Am I"], 1], ["___ you pass the salt, please?", ["Could", "Shall", "Should", "Do"], 0], ["___ I open the door for you?", ["Shall", "Would", "Could you", "Do"], 0], ["Can I ___ your pen?", ["borrow", "to borrow", "borrowing", "borrowed"], 0], ["Would you mind if I ___ the window?", ["open", "opening", "to open", "will open"], 0]]}, {"t": "Would like, would rather, prefer", "q": [["I'd like ___ home.", ["go", "to go", "going", "to going"], 1], ["I'd rather ___ .", ["to stay", "stay", "staying", "stayed"], 1], ["I prefer tea ___ coffee.", ["than", "to", "from", "that"], 1], ["___ a coffee? (предложение)", ["Do you like", "Would you like", "Are you like", "Will you like"], 1], ["I ___ swimming. It's my hobby.", ["like", "'d like", "would rather", "'m liking"], 0], ["I'd rather walk ___ take a taxi.", ["than", "to", "from", "that"], 0], ["___ you like to come with us?", ["Do", "Would", "Will", "Are"], 1], ["She'd rather ___ go out tonight.", ["not", "don't", "not to", "doesn't"], 0]]}, {"t": "Articles: a / an, the, no article", "q": [["I like ___ music.", ["the", "—", "a", "an"], 1], ["___ life of my grandfather was hard.", ["—", "The", "A", "An"], 1], ["I go to ___ bed at 11.", ["the", "—", "a", "an"], 1], ["She plays ___ piano.", ["—", "the", "a", "an"], 1], ["He is ___ engineer.", ["a", "an", "the", "—"], 1], ["___ sun rises in the east.", ["The", "A", "—", "An"], 0], ["My son goes to ___ school by bus.", ["the", "—", "a", "an"], 1], ["I saw ___ cat. ___ cat was black.", ["a / The", "the / A", "a / A", "the / the"], 0]]}, {"t": "Quantifiers", "q": [["I have ___ money.", ["a few", "a little", "many", "few of"], 1], ["There are ___ cars.", ["a little", "a few", "much", "a lot"], 1], ["There is ___ traffic.", ["many", "a lot of", "a few", "much of"], 1], ["I have ___ friends.", ["lot of", "a lot of", "much", "lots"], 1], ["How ___ water do you drink?", ["many", "much", "few", "lot"], 1], ["Very ___ people came — it was almost empty.", ["few", "little", "a little", "much"], 0], ["We've got ___ time, so let's have a coffee.", ["a little", "a few", "few", "much"], 0], ["How ___ brothers have you got?", ["much", "many", "lot", "a lot"], 1]]}, {"t": "All, most, some, none · both, either, neither", "q": [["___ people like tea.", ["The most", "Most", "Most of", "All of people"], 1], ["___ are kind.", ["Most of people", "Most people", "The most people", "The most of people"], 1], ["None of us ___ .", ["didn't know", "knew", "not knew", "didn't knew"], 1], ["Neither of them ___ .", ["didn't come", "came", "not came", "didn't came"], 1], ["___ my parents are teachers. (оба)", ["Both", "Either", "Neither", "Each"], 0], ["You can take ___ bus — both go to the centre.", ["either", "neither", "both", "all"], 0], ["___ of the students passed — they all failed.", ["None", "All", "Some", "Any"], 0], ["___ of my friends live in Tashkent.", ["All", "Every", "Each", "Every of"], 0]]}, {"t": "Reflexive pronouns", "q": [["He hurt ___ .", ["hisself", "himself", "him", "hisselves"], 1], ["They did it ___ .", ["theirselves", "themselves", "themself", "themselfs"], 1], ["I feel ___ .", ["myself tired", "tired", "me tired", "me myself tired"], 1], ["We love ___ . (друг друга)", ["ourselves", "each other", "us", "ourself"], 1], ["She lives by ___ .", ["herself", "her", "hers", "she"], 0], ["Did you cut ___ ?", ["you", "yourself", "yours", "yourselfs"], 1], ["I made this cake ___ .", ["myself", "me", "mine", "my"], 0], ["Aziz and Lola help ___ with homework.", ["themselves", "each other", "them", "themself"], 1]]}, {"t": "Comparisons: as … as, the same as", "q": [["She is as ___ as me.", ["taller", "tall", "tallest", "more tall"], 1], ["It's not as good ___ that.", ["than", "as", "like", "that"], 1], ["My bag is ___ yours.", ["same as", "the same as", "the same like", "same"], 1], ["He is different ___ his brother.", ["of", "from", "than", "with"], 1], ["My car isn't as fast ___ yours.", ["as", "than", "like", "that"], 0], ["This test is ___ easy as the last one.", ["as", "so", "more", "such"], 0], ["Your phone is ___ mine.", ["the same that", "the same as", "same like", "the same than"], 1], ["Tashkent is bigger ___ Namangan.", ["as", "than", "that", "then"], 1]]}, {"t": "-ed and -ing adjectives · so, such", "q": [["I'm ___ in history.", ["interesting", "interested", "interest", "interests"], 1], ["The match was very ___ .", ["excited", "exciting", "excite", "excitedly"], 1], ["It was ___ nice day.", ["so a", "such a", "such", "so"], 1], ["She is ___ kind.", ["such", "so", "such a", "such an"], 1], ["The lesson was boring, so the students were ___ .", ["boring", "bored", "bore", "bores"], 1], ["I'm ___ — I need to sleep.", ["tired", "tiring", "tire", "tiredly"], 0], ["The film was ___ good that I watched it twice.", ["so", "such", "such a", "too"], 0], ["They are ___ nice people.", ["so", "such", "such a", "so a"], 1]]}, {"t": "Relative clauses", "q": [["The man ___ lives here is a doctor.", ["which", "who", "whose", "what"], 1], ["The film that I watched ___ long.", ["it was", "was", "were it", "it were"], 1], ["That's the house where I live ___ .", ["there", "—", "in it", "here"], 1], ["She's the girl ___ brother is a pilot.", ["who", "whose", "which", "that"], 1], ["This is the book ___ I told you about.", ["who", "which", "where", "whose"], 1], ["That's the café ___ we met.", ["where", "which", "who", "whose"], 0], ["The phone ___ I bought is great.", ["that", "who", "whose", "where"], 0], ["A dentist is a person ___ looks after your teeth.", ["which", "who", "where", "whose"], 1]]}, {"t": "Passive: Present & Past Simple", "q": [["English ___ in many countries.", ["is speak", "is spoken", "spoken", "speaks"], 1], ["This phone ___ in China.", ["made", "is made", "is make", "makes"], 1], ["The bridge ___ in 1990.", ["was build", "was built", "built", "is build"], 1], ["It was written ___ Navoi.", ["from", "by", "with", "at"], 1], ["The letters ___ yesterday.", ["were sent", "was sent", "sent", "are send"], 0], ["Rice ___ in Uzbekistan.", ["grows by", "is grown", "is grow", "grown"], 1], ["When ___ this school built?", ["was", "is", "did", "were"], 0], ["The windows ___ cleaned every week.", ["is", "are", "were being", "is being"], 1]]}, {"t": "Adjectives & verbs + prepositions", "q": [["I'm interested ___ history.", ["about", "in", "on", "for"], 1], ["She is good ___ maths.", ["in", "at", "on", "for"], 1], ["I listen ___ music every day.", ["—", "to", "at", "on"], 1], ["It depends ___ the weather.", ["from", "on", "of", "with"], 1], ["I'm afraid ___ dogs.", ["of", "from", "about", "for"], 0], ["We're waiting ___ the bus.", ["for", "to", "—", "on"], 0], ["He's married ___ a doctor.", ["with", "to", "on", "for"], 1], ["Are you worried ___ the exam?", ["about", "for", "on", "with"], 0]]}, {"t": "Phrasal verbs", "q": [["___ , please.", ["Turn off it", "Turn it off", "Turn off", "Turn off them"], 1], ["I'm looking ___ my phone.", ["—", "for", "at", "on"], 1], ["She gave up ___ .", ["to smoke", "smoking", "smoke", "smoked"], 1], ["I ___ at 7 yesterday.", ["wake up", "woke up", "waked up", "woken up"], 1], ["Please ___ your coat — it's cold.", ["put on", "put off", "put up", "put in"], 0], ["Can you pick ___ up from school?", ["me", "I", "my", "mine"], 0], ["I can't find my keys. Can you help me look ___ them?", ["for", "after", "up", "in"], 0], ["What time do you usually get ___ ?", ["up", "on", "off", "at"], 0]]}, {"t": "Verb patterns: -ing or to?", "q": [["I enjoy ___ .", ["to cook", "cooking", "cook", "cooked"], 1], ["We decided ___ home.", ["going", "to go", "go", "to going"], 1], ["She suggested ___ a taxi.", ["to take", "taking", "take", "took"], 1], ["Don't forget ___ me!", ["calling", "to call", "call", "to calling"], 1], ["I want ___ a doctor.", ["to become", "becoming", "become", "became"], 0], ["He avoids ___ fast food.", ["to eat", "eating", "eat", "ate"], 1], ["I stopped ___ two years ago. (бросил курить)", ["smoking", "to smoke", "smoke", "smoked"], 0], ["I remember ___ him at the party. (помню, что видел)", ["seeing", "to see", "see", "saw"], 0]]}, {"t": "Verb + object + to · make, let", "q": [["I want ___ .", ["that you come", "you to come", "you come", "to you come"], 1], ["She told me ___ home.", ["go", "to go", "going", "went"], 1], ["He made me ___ .", ["to wait", "wait", "waiting", "waited"], 1], ["Let me ___ you.", ["to help", "help", "helping", "helped"], 1], ["My parents let me ___ late.", ["stay", "to stay", "staying", "stayed"], 0], ["The teacher asked us ___ quiet.", ["be", "to be", "being", "been"], 1], ["Would you like me ___ the door?", ["to open", "open", "opening", "opened"], 0], ["The film made her ___ .", ["cry", "to cry", "crying", "cried"], 0]]}, {"t": "Infinitive of purpose", "q": [["I went to the shop ___ milk.", ["for buy", "to buy", "for to buy", "buying"], 1], ["I came here ___ .", ["for to study", "to study", "for study", "studying"], 1], ["___ is easy.", ["Learn English", "It's easy to learn English", "To learn English it", "Learning English easy"], 1], ["It's difficult for ___ to swim.", ["I", "me", "my", "mine"], 1], ["I went to the café ___ a coffee.", ["for", "to", "for to", "for buying"], 0], ["She saved money ___ a car.", ["to buy", "for buy", "buying", "for to buy"], 0], ["It's important ___ water every day.", ["drink", "to drink", "drinking", "drinks"], 1], ["We use a key ___ the door.", ["to open", "for open", "for opening it to", "opens"], 0]]}, {"t": "Reported speech: say & tell", "q": [["She ___ me she was tired.", ["said", "told", "say", "talked"], 1], ["He ___ that he was busy.", ["told", "said", "tell", "talked"], 1], ["He said he ___ come.", ["will", "would", "is", "wills"], 1], ["Lola said she ___ happy.", ["is", "was", "be", "were"], 1], ["\"I live in Bukhara.\" → She said she ___ in Bukhara.", ["lives", "lived", "living", "live"], 1], ["\"I can swim.\" → He said he ___ swim.", ["can", "could", "cans", "can to"], 1], ["She told ___ to wait.", ["me", "to me", "—", "for me"], 0], ["They ___ goodbye and left.", ["said", "told", "talked", "spoke"], 0]]}, {"t": "Indirect questions", "q": [["Can you tell me where ___ ?", ["is the bank", "the bank is", "does the bank", "bank is the"], 1], ["Do you know what time ___ ?", ["does it start", "it starts", "starts it", "it does start"], 1], ["Do you know ___ he is at home?", ["is", "if", "that", "what"], 1], ["I don't know where ___ .", ["does she live", "she lives", "lives she", "she does live"], 1], ["Could you tell me how much ___ ?", ["it costs", "does it cost", "costs it", "costs"], 0], ["Do you know ___ the shop is open?", ["whether", "does", "is", "do"], 0], ["I wonder what ___ .", ["is his name", "his name is", "does his name", "name his is"], 1], ["Can you tell me when ___ ?", ["the train leaves", "does the train leave", "leaves the train", "the train does leave"], 0]]}, {"t": "Question tags", "q": [["You like coffee, ___ ?", ["isn't it", "don't you", "doesn't you", "do you"], 1], ["She is a doctor, ___ ?", ["isn't it", "isn't she", "doesn't she", "is she"], 1], ["It isn't far, ___ ?", ["isn't it", "is it", "does it", "isn't she"], 1], ["I'm late, ___ ?", ["amn't I", "aren't I", "am I not", "am not I"], 1], ["They went home, ___ ?", ["didn't they", "don't they", "weren't they", "did they"], 0], ["You can swim, ___ ?", ["can you", "can't you", "don't you", "couldn't you"], 1], ["He hasn't finished, ___ ?", ["has he", "hasn't he", "did he", "is he"], 0], ["Let's go, ___ ?", ["shall we", "will we", "don't we", "do we"], 0]]}, {"t": "So do I · Neither do I", "q": [["— I like tea. — ___", ["So I do.", "So do I.", "So I like.", "Neither do I."], 1], ["— I'm tired. — ___", ["So do I.", "So am I.", "So I am.", "Neither am I."], 1], ["— I don't smoke. — ___", ["So do I.", "Neither do I.", "Neither I do.", "So don't I."], 1], ["I don't like it ___ .", ["too", "either", "also", "neither"], 1], ["— I can't swim. — ___", ["Neither can I.", "So can I.", "Neither do I.", "So can't I."], 0], ["— I went to Samarkand. — ___", ["So did I.", "So went I.", "So do I.", "Neither did I."], 0], ["— I've never been to London. — ___", ["Neither have I.", "Neither did I.", "So have I.", "So haven't I."], 0], ["I like football and my brother does ___ .", ["too", "either", "neither", "so"], 0]]}, {"t": "Linking words: although, however", "q": [["Although it was cold, ___ swam.", ["but we", "we", "however we", "and we"], 1], ["I was tired. ___ , I went out.", ["Although", "However", "Because", "Because of"], 1], ["We stayed home ___ the rain.", ["because", "because of", "so", "although"], 1], ["I was late ___ I missed the bus.", ["because of", "because", "so", "despite"], 1], ["It was raining, ___ we took a taxi.", ["so", "because", "although", "however"], 0], ["___ he is rich, he isn't happy.", ["Although", "However", "Because of", "So"], 0], ["The flight was cancelled ___ bad weather.", ["because", "because of", "so", "although"], 1], ["She studied hard. ___ , she failed the exam.", ["So", "However", "Because", "Although"], 1]]}, {"t": "Prepositions of time: for, during, by, until", "q": [["I slept ___ eight hours.", ["during", "for", "while", "since"], 1], ["___ I was cooking, he called.", ["During", "While", "For", "By"], 1], ["Finish it ___ Friday.", ["until", "by", "during", "for"], 1], ["Wait here ___ 5.", ["by", "until", "during", "since"], 1], ["I fell asleep ___ the film.", ["during", "while", "for", "by"], 0], ["Please send it ___ tomorrow morning at the latest.", ["by", "until", "for", "during"], 0], ["The shop is open ___ 9 pm.", ["until", "by", "during", "while"], 0], ["We lived there ___ two years.", ["for", "during", "since", "while"], 0]]}, {"t": "Tense review", "q": [["I ___ here since 2015.", ["live", "have lived", "lived", "am living"], 1], ["I ___ him yesterday.", ["have seen", "saw", "see", "was see"], 1], ["When I was a child, I ___ play outside.", ["was used to", "used to", "use to", "using to"], 1], ["Where ___ last summer?", ["you went", "did you go", "have you gone", "you did go"], 1], ["Listen! Somebody ___ .", ["sings", "is singing", "sang", "singing"], 1], ["I ___ TV when you called.", ["watched", "was watching", "have watched", "were watching"], 1], ["I ___ my homework yet.", ["didn't finish", "haven't finished", "don't finish", "hasn't finished"], 1], ["Next year I ___ study in Tashkent. I've decided.", ["'m going to", "will to", "am", "going"], 0]]}];
+
+const UZ_HINTS = {
+  "(вернулся)":"(qaytib keldi)","(договорились)":"(kelishib qo‘yilgan)",
+  "Выберите правильное предложение:":"To‘g‘ri gapni tanlang:","(не советую)":"(maslahat bermayman)",
+  "(предложение)":"(taklif)","(оба)":"(ikkalasi ham)","(друг друга)":"(bir-birimizni)",
+  "(бросил курить)":"(chekishni tashladim)","(помню, что видел)":"(ko‘rganimni eslayman)"
+};
+
+const T = {
+ ru:{
+  lead:"Тест по книге Teacher Bobur. Уровень Elementary: все 40 уроков — от Present Simple до обзора времён.",
+  fQuestions:"вопросов", fMinutes:"минут на решение", fTopics:"тем из книги",
+  rulesTitle:"Правила",
+  rules:[
+   n=>`В тесте ${n} вопросов по всем ${BANK.length} урокам книги — по 3–4 на каждую тему. В каждом вопросе 4 варианта: a, b, c или d.`,
+   n=>`На весь тест даётся ${CONFIG.minutes===60?"1 час":CONFIG.minutes+" минут"}. Когда время закончится, тест завершится сам.`,
+   ()=>"Порядок вопросов и вариантов ответа каждый раз разный, вопросы тоже меняются от попытки к попытке.",
+   ()=>`Не покидайте страницу: не переключайте вкладки и не сворачивайте окно. За каждый уход — предупреждение. На ${CONFIG.maxStrikes}-й раз тест отменяется, прогресс обнуляется.`,
+   ()=>"Если закрыть или обновить страницу, прогресс обнулится — начинать придётся заново.",
+   ()=>"Ответ выбирается один раз: сразу после выбора видно, правильно или нет. Изменить ответ, пропустить вопрос или вернуться к предыдущему нельзя."
+  ],
+  nameLabel:"Ваше имя", agree:"Я прочитал(а) правила и готов(а) начать",
+  start:"Начать тест", startHint:"Можно отвечать с клавиатуры: 1–4 — вариант, Enter — следующий вопрос.",
+  q:(i,n)=>`Вопрос ${i} из ${n}`, lesson:n=>`Урок ${n}`,
+  next:"Следующий вопрос", last:"Показать результат", pick:"Выберите ответ", okMsg:"Правильно!", noMsg:a=>`Неправильно. Правильный ответ: ${a}`, liveOk:n=>`верно: ${n}`, finish:"Завершить тест", continue:"Продолжить",
+  finishTitle:"Завершить тест?",
+  finishText:u=>`Осталось вопросов без ответа: ${u}. Они будут засчитаны как неправильные.`,
+  warnTitle:"Вы покинули страницу",
+  warnText:(s,m)=>`Предупреждение ${s} из ${m}. Оставайтесь на странице теста. На ${m}-й раз тест будет отменён, а прогресс обнулится.`,
+  backToTest:"Вернуться к тесту",
+  cancelTitle:"Тест отменён", cancelText:`Вы покинули страницу слишком много раз. Прогресс обнулён — пройдите тест заново.`,
+  restart:"Начать заново",
+  timeUp:"Время вышло. ",
+  correct:"правильно", wrong:"неправильно", empty:"без ответа", time:"затрачено",
+  verdict:p=>p>=90?"Отлично! Грамматика уровня Elementary освоена.":p>=70?"Хорошо. Повторите темы с ошибками ниже.":p>=50?"Неплохо, но несколько тем нужно повторить.":"Стоит вернуться к книге и повторить уроки с ошибками.",
+  review:"Разбор ошибок", yours:"Ваш ответ", right:"Правильный ответ", none:"нет ответа",
+  allRight:"Ошибок нет — все ответы верные.",
+  again:"Пройти ещё раз",
+  leaveConfirm:"Если уйти со страницы, прогресс обнулится.",
+  footer:"По книге «Grammar Every Day · Elementary» — Темиров Бобиржон (Teacher Bobur), Telegram: @BOBUR_TEMURIY",
+  who:n=>n?`Результат: ${n}`:"Результат"
+ },
+ uz:{
+  lead:"Teacher Bobur kitobi bo‘yicha test. Elementary daraja: barcha 40 ta dars — Present Simple’dan zamonlar takrorigacha.",
+  fQuestions:"ta savol", fMinutes:"daqiqa vaqt", fTopics:"ta mavzu",
+  rulesTitle:"Qoidalar",
+  rules:[
+   n=>`Testda ${n} ta savol bor — kitobning barcha ${BANK.length} ta darsidan, har bir mavzudan 3–4 tadan. Har bir savolda 4 ta variant: a, b, c yoki d.`,
+   n=>`Butun test uchun ${CONFIG.minutes===60?"1 soat":CONFIG.minutes+" daqiqa"} beriladi. Vaqt tugagach, test avtomatik yakunlanadi.`,
+   ()=>"Savollar va javob variantlarining tartibi har safar boshqacha, savollarning o‘zi ham har urinishda almashadi.",
+   ()=>`Sahifani tark etmang: boshqa oynaga o‘tmang va oynani yig‘ib qo‘ymang. Har safar ogohlantirish beriladi. ${CONFIG.maxStrikes}-marta test bekor qilinadi va natija o‘chiriladi.`,
+   ()=>"Sahifa yopilsa yoki yangilansa, natija o‘chiriladi — testni boshidan boshlashga to‘g‘ri keladi.",
+   ()=>"Javob faqat bir marta tanlanadi: tanlagan zahoti to‘g‘ri yoki noto‘g‘ri ekani ko‘rinadi. Javobni o‘zgartirish, savolni o‘tkazib yuborish yoki oldingi savolga qaytish mumkin emas."
+  ],
+  nameLabel:"Ismingiz", agree:"Qoidalar bilan tanishdim va boshlashga tayyorman",
+  start:"Testni boshlash", startHint:"Klaviaturadan ham javob berish mumkin: 1–4 — variant, Enter — keyingi savol.",
+  q:(i,n)=>`${n} tadan ${i}-savol`, lesson:n=>`${n}-dars`,
+  next:"Keyingi savol", last:"Natijani ko‘rish", pick:"Javobni tanlang", okMsg:"To‘g‘ri!", noMsg:a=>`Noto‘g‘ri. To‘g‘ri javob: ${a}`, liveOk:n=>`to‘g‘ri: ${n}`, finish:"Testni yakunlash", continue:"Davom etish",
+  finishTitle:"Testni yakunlaysizmi?",
+  finishText:u=>`Javob berilmagan savollar: ${u} ta. Ular noto‘g‘ri deb hisoblanadi.`,
+  warnTitle:"Siz sahifani tark etdingiz",
+  warnText:(s,m)=>`Ogohlantirish: ${m} tadan ${s}. Test sahifasida qoling. ${m}-marta test bekor qilinadi va natija o‘chiriladi.`,
+  backToTest:"Testga qaytish",
+  cancelTitle:"Test bekor qilindi", cancelText:"Siz sahifani juda ko‘p marta tark etdingiz. Natija o‘chirildi — testni qaytadan topshiring.",
+  restart:"Qaytadan boshlash",
+  timeUp:"Vaqt tugadi. ",
+  correct:"to‘g‘ri", wrong:"noto‘g‘ri", empty:"javobsiz", time:"sarflangan vaqt",
+  verdict:p=>p>=90?"A’lo! Elementary darajadagi grammatika o‘zlashtirilgan.":p>=70?"Yaxshi. Quyidagi xato qilingan mavzularni takrorlang.":p>=50?"Yomon emas, lekin bir nechta mavzuni takrorlash kerak.":"Kitobga qaytib, xato qilingan darslarni takrorlang.",
+  review:"Xatolar tahlili", yours:"Sizning javobingiz", right:"To‘g‘ri javob", none:"javob yo‘q",
+  allRight:"Xato yo‘q — barcha javoblar to‘g‘ri.",
+  again:"Qayta topshirish",
+  leaveConfirm:"Sahifadan chiqsangiz, natija o‘chiriladi.",
+  footer:"«Grammar Every Day · Elementary» kitobi asosida — Temirov Bobirjon (Teacher Bobur), Telegram: @BOBUR_TEMURIY",
+  who:n=>n?`Natija: ${n}`:"Natija"
+ }
+};
+
+/* ===== state (в памяти — закрытие страницы всё обнуляет) ===== */
+let lang="ru", S=null, tick=null, timeUp=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const total=BANK.reduce((s,l)=>s+l.q.length,0);
+const perTest=()=>Math.min(CONFIG.perTest,total);
+const ol=o=>o==="—"?(lang==="uz"?"— (hech narsa kerak emas)":"— (ничего не нужно)"):o;
+const tr=s=>{if(lang!=="uz")return s;for(const k in UZ_HINTS)s=s.split(k).join(UZ_HINTS[k]);return s};
+
+function pick(){
+  // по кругу берём случайные вопросы из каждого урока, чтобы покрыть все темы
+  const pools=BANK.map((l,li)=>shuffle(l.q.map(q=>({li,s:q[0],o:q[1],c:q[2]}))));
+  const out=[];let n=perTest();
+  while(out.length<n){
+    for(const p of shuffle(pools)){ if(out.length>=n)break; if(p.length)out.push(p.pop()); }
+  }
+  return shuffle(out).map(q=>{const order=shuffle([0,1,2,3]);return{...q,o:order.map(i=>q.o[i]),c:order.indexOf(q.c),a:null}});
+}
+
+function show(id){for(const m of["start","test","result","cancelled"])$(m).hidden=m!==id;window.scrollTo(0,0)}
+
+function applyLang(){
+  const t=T[lang]; document.documentElement.lang=lang==="uz"?"uz":"ru";
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("fCount").textContent=perTest(); $("fMin").textContent=CONFIG.minutes; $("fTopics").textContent=BANK.length;
+  $("rules").innerHTML=t.rules.map(f=>`<li>${esc(f(perTest()))}</li>`).join("");
+  if(S&&S.phase==="test")render();
+  if(S&&S.phase==="result")renderResult();
+  if(!$("warnModal").classList.contains("open"))return;
+  $("warnText").textContent=t.warnText(S.strikes,CONFIG.maxStrikes);
+}
+
+/* ===== test ===== */
+function start(){
+  S={phase:"test",qs:pick(),i:0,strikes:0,name:$("name").value.trim(),end:Date.now()+CONFIG.minutes*60000,started:Date.now(),away:false};
+  timeUp=false; document.body.classList.add("locked"); show("test"); render();
+  clearInterval(tick); tick=setInterval(updateTimer,250); updateTimer();
+}
+
+function render(){
+  const t=T[lang], q=S.qs[S.i], n=S.qs.length, ans=q.a!==null, ok=q.a===q.c;
+  $("qcount").textContent=t.q(S.i+1,n);
+  $("live").textContent=t.liveOk(S.qs.filter(x=>x.a!==null&&x.a===x.c).length);
+  $("topic").textContent=`${t.lesson(q.li+1)} · ${BANK[q.li].t}`;
+  const text=tr(q.s);
+  const slot=`<span class="slot${ans?(ok?" right":" wrong"):""}">${ans?esc(q.o[q.a]):"&nbsp;"}</span>`;
+  $("question").innerHTML=text.includes("___")?text.split("___").map(esc).join(slot):esc(text);
+  $("options").innerHTML=q.o.map((o,k)=>{
+    let c="opt"; if(ans){ if(k===q.c)c+=" is-right"; else if(k===q.a)c+=" is-wrong"; else c+=" is-dim"; }
+    return `<button type="button" class="${c}" role="radio" aria-checked="${q.a===k}" data-k="${k}"${ans?" disabled":""}><span class="k">${"abcd"[k]}</span><span>${esc(ol(o))}</span></button>`;
+  }).join("");
+  const fb=$("feedback");
+  fb.className="feedback"+(ans?(ok?" ok":" no"):"");
+  fb.textContent=ans?(ok?t.okMsg:t.noMsg(ol(q.o[q.c]))):"";
+  $("next").disabled=!ans;
+  $("next").textContent=ans?(S.i===n-1?t.last:t.next):t.pick;
+  $("bar").style.width=((S.i+(ans?1:0))/n*100)+"%";
+}
+
+function choose(k){
+  if(!S||S.phase!=="test")return;
+  const q=S.qs[S.i]; if(q.a!==null||k>=q.o.length)return;   // ответ фиксируется один раз
+  q.a=k; render(); $("next").focus();
+}
+function next(){
+  if(S.qs[S.i].a===null)return;
+  if(S.i>=S.qs.length-1){finish();return;}
+  S.i++; render(); window.scrollTo(0,0);
+}
+
+function updateTimer(){
+  if(!S||S.phase!=="test")return;
+  const left=Math.max(0,S.end-Date.now()), s=Math.ceil(left/1000);
+  $("timer").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  $("timer").classList.toggle("low",s<=300);
+  if(left<=0){timeUp=true;finish();}
+}
+
+function askFinish(){
+  const u=S.qs.filter(x=>x.a===null).length;
+  $("finText").textContent=T[lang].finishText(u);
+  $("finishModal").classList.add("open"); $("finYes").focus();
+}
+
+function finish(){
+  clearInterval(tick); closeModals();
+  S.phase="result"; S.spent=Math.min(Date.now(),S.end)-S.started;
+  document.body.classList.remove("locked"); show("result"); renderResult();
+}
+
+function renderResult(){
+  const t=T[lang], n=S.qs.length;
+  const ok=S.qs.filter(q=>q.a===q.c).length, empty=S.qs.filter(q=>q.a===null).length, bad=n-ok-empty;
+  const p=Math.round(ok/n*100), m=Math.floor(S.spent/60000), s=Math.floor(S.spent/1000)%60;
+  $("rWho").textContent=t.who(S.name);
+  $("rScore").innerHTML=`${ok}<small> / ${n} · ${p}%</small>`;
+  $("rVerdict").textContent=(timeUp?t.timeUp:"")+t.verdict(p);
+  $("rTally").innerHTML=[[ok,t.correct],[bad,t.wrong],[empty,t.empty],[`${m}:${String(s).padStart(2,"0")}`,t.time]].map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join("");
+  const wrong=S.qs.map((q,k)=>({...q,k})).filter(q=>q.a!==q.c);
+  $("rList").innerHTML=wrong.length?wrong.map(q=>{
+    const sent=tr(q.s).split("___").map(esc).join(`<span class="slot filled">${esc(q.o[q.c])}</span>`);
+    return `<li><div class="meta">${q.k+1}. ${t.lesson(q.li+1)} · ${esc(BANK[q.li].t)}</div><p class="q">${sent}</p>
+      <div>${t.yours}: ${q.a===null?`<span class="bad">${t.none}</span>`:`<span class="bad">${esc(ol(q.o[q.a]))}</span>`} &nbsp; ${t.right}: <span class="good">${esc(ol(q.o[q.c]))}</span></div></li>`;
+  }).join(""):`<li class="allright">${t.allRight}</li>`;
+}
+
+/* ===== контроль ухода со страницы ===== */
+function strike(){
+  if(!S||S.phase!=="test"||S.away)return;
+  S.away=true; S.strikes++;
+  if(S.strikes>=CONFIG.maxStrikes){cancelTest();return;}
+  $("strikes").innerHTML=Array.from({length:CONFIG.maxStrikes},(_,k)=>`<i class="${k<S.strikes?"on":""}"></i>`).join("");
+  $("warnText").textContent=T[lang].warnText(S.strikes,CONFIG.maxStrikes);
+  $("warnModal").classList.add("open"); $("warnOk").focus();
+}
+function back(){ if(S)S.away=false; }
+function cancelTest(){
+  clearInterval(tick); closeModals(); S=null; document.body.classList.remove("locked"); show("cancelled");
+}
+function closeModals(){$("warnModal").classList.remove("open");$("finishModal").classList.remove("open")}
+function reset(){S=null;$("agree").checked=false;$("startBtn").disabled=true;show("start")}
+
+document.addEventListener("visibilitychange",()=>{document.hidden?strike():back()});
+window.addEventListener("blur",()=>setTimeout(()=>{if(!document.hasFocus())strike()},150));
+window.addEventListener("focus",back);
+window.addEventListener("beforeunload",e=>{if(S&&S.phase==="test"){e.preventDefault();e.returnValue=T[lang].leaveConfirm;return T[lang].leaveConfirm}});
+["copy","cut","contextmenu"].forEach(ev=>document.addEventListener(ev,e=>{if(S&&S.phase==="test")e.preventDefault()}));
+
+/* ===== events ===== */
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
+$("agree").addEventListener("change",e=>$("startBtn").disabled=!e.target.checked);
+$("startBtn").addEventListener("click",start);
+$("options").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)choose(+b.dataset.k)});
+$("next").addEventListener("click",next);
+$("finishBtn").addEventListener("click",askFinish);
+$("finNo").addEventListener("click",()=>$("finishModal").classList.remove("open"));
+$("finYes").addEventListener("click",finish);
+$("warnOk").addEventListener("click",()=>{$("warnModal").classList.remove("open");back()});
+$("againBtn").addEventListener("click",reset);
+$("restartBtn").addEventListener("click",reset);
+document.addEventListener("keydown",e=>{
+  if(!S||S.phase!=="test"||document.querySelector(".modal.open"))return;
+  if(e.target.tagName==="INPUT")return;
+  if(["1","2","3","4"].includes(e.key))choose(+e.key-1);
+  else if(e.key==="Enter"&&!e.target.closest("button"))next();
+});
+
+applyLang();
+</script>
+</body>
+</html>
